@@ -1,0 +1,7 @@
+---
+- name: Create application users
+  user:
+    name: "{{ item }}"
+    state: present
+    create_home: yes
+  loop: "{{ application_users }}"

@@ -1,0 +1,21 @@
+---
+- name: Configure Ubuntu Worker Servers
+  hosts: web-server
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - role: common
+      tags: common
+
+    - role: nginx
+      tags: nginx
+
+    - role: java
+      tags: java
+
+    - role: git
+      tags: git
+
+    - role: users
+      tags: users

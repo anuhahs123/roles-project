@@ -1,0 +1,23 @@
+---
+- name: Install Java 17
+  apt:
+    name: "{{ java_package }}"
+    state: present
+    update_cache: yes
+
+- name: Set Java 17 as default
+  command: update-alternatives --set java /usr/lib/jvm/java-17-openjdk-amd64/bin/java
+  changed_when: false
+
+- name: Set Java compiler 17 as default
+  command: update-alternatives --set javac /usr/lib/jvm/java-17-openjdk-amd64/bin/javac
+  changed_when: false
+
+- name: Verify Java installation
+  command: java -version
+  register: java_output
+  changed_when: false
+
+- name: Display Java version
+  debug:
+    var: java_output.stderr

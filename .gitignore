@@ -1,0 +1,7 @@
+*.pem
+*.key
+*.pub
+.vault_pass
+vault-password-file
+credentials
+.env
